@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LG K22 Turbo — Optimizador nativo 2 GB RAM para Android 10</title>
+  <meta name="description" content="Optimizador nativo K22 Turbo v1.0 (33 KB) y scripts ADB para exprimir al máximo un LG K22 (LM-K200, 2 GB RAM, Android 10) sin root.">
+  <meta property="og:title" content="LG K22 Turbo — Optimizador nativo 2 GB RAM">
+  <meta property="og:description" content="App nativa de 33 KB con monitor zRAM, DNS Privado Android 10, Quick Settings Tile y scripts reversibles vía ADB y Antigravity.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="icons/k22-turbo.svg">
+  <style>
+    :root {
+      --canvas: #F5F5F7;
+      --surface: #FFFFFF;
+      --track: #E5E5EA;
+      --hairline: #E5E5EA;
+      --text-primary: #1D1D1F;
+      --text-secondary: #6E6E73;
+      --accent: #007AFF;
+      --accent-hover: #0062CC;
+      --ok: #248A3D;
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --canvas: #000000;
+      --surface: #1C1C1E;
+      --track: #2C2C2E;
+      --hairline: #2C2C2E;
+      --text-primary: #F5F5F7;
+      --text-secondary: #98989D;
+      --accent: #0A84FF;
+      --accent-hover: #409CFF;
+      --ok: #30D158;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 max(20px, env(safe-area-inset-left)) 64px max(20px, env(safe-area-inset-right));
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px max(20px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .brand strong { font-size: 16px; white-space: nowrap; }
+    .brand span { font-size: 13px; color: var(--text-secondary); white-space: nowrap; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--hairline);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-small { min-height: 36px; padding: 0 12px; font-size: 13px; }
+
+    main { padding-top: 32px; }
+
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ok);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.5vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      max-width: 680px;
+      color: var(--text-secondary);
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; }
+    .stat-val { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+
+    section {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    section:last-of-type { border-bottom: 0; }
+
+    h2 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.015em; }
+    .sec-sub { margin: 0 0 18px; color: var(--text-secondary); font-size: 14px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .panel h3 { margin: 0 0 8px; font-size: 16px; }
+    .panel p { margin: 0; font-size: 14px; color: var(--text-secondary); }
+
+    ol.steps { margin: 0; padding-left: 18px; }
+    ol.steps li { margin-bottom: 8px; font-size: 14px; }
+    ol.steps li:last-child { margin-bottom: 0; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      background: var(--track);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre {
+      margin: 12px 0;
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+    }
+
+    .note { font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
+
+    footer {
+      padding-top: 24px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 820px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .brand span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <img class="brand-icon" src="icons/k22-turbo.svg" width="28" height="28" alt="K22 Turbo">
+        <strong>LG K22 Turbo</strong>
+        <span>LM-K200 · Android 10</span>
+      </div>
+      <div class="nav-actions">
+        <button id="themeBtn" class="btn btn-secondary btn-small" type="button">Oscuro</button>
+        <a class="btn btn-primary btn-small" href="downloads/K22Turbo-v1.0.apk" download>Descargar APK</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="pill">Solo LG K22 (LM-K200 · Qualcomm QM215 · 2 GB RAM · Android 10)</div>
+      <h1>Optimización nativa real para exprimir 2 GB de RAM</h1>
+      <p class="lead">
+        Conjunto de scripts ADB y aplicación nativa <strong>K22 Turbo v1.0</strong> (33 KB) para frenar el ahogo en zRAM, activar DNS Privado cifrado (DoT), limpiar bloatware de fábrica y recuperar fluidez en el LG K22 sin root ni pérdida de datos.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="downloads/K22Turbo-v1.0.apk" download>Descargar K22 Turbo v1.0 (33 KB)</a>
+        <a class="btn btn-secondary" href="#setup">Preparar Depuración USB</a>
+        <a class="btn btn-secondary" href="#motor">Qué optimiza</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Objetivo RAM</div>
+          <div class="stat-val tnum">2 GB + zRAM</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">App nativa</div>
+          <div class="stat-val tnum">33 KB</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Bloatware limpio</div>
+          <div class="stat-val tnum">~60 paquetes</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Sistema</div>
+          <div class="stat-val tnum">API 29 · 32-bit</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="setup">
+      <h2>1. Configura el LG K22 antes de conectar por USB</h2>
+      <p class="sec-sub">Sigue estos pasos exactos para habilitar Depuración USB sin bloqueos.</p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>En el LG K22 (y regla Linux si aplica)</h3>
+          <ol class="steps">
+            <li>Ve a <strong>Ajustes &gt; Sistema &gt; Acerca del teléfono</strong> y toca <strong>7 veces</strong> en <strong>Número de compilación</strong>.</li>
+            <li>Entra a <strong>Ajustes &gt; Sistema &gt; Opciones para desarrolladores</strong> y activa <strong>Depuración por USB</strong>.</li>
+            <li>Conecta el cable micro-USB de datos y elige <strong>Transferencia de archivos</strong> en la notificación USB.</li>
+            <li>En Linux/Ubuntu, si <code>adb</code> muestra <code>no permissions</code>, agrega la regla udev para LG (<code>1004</code>):
+              <pre id="udevCmd">echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="1004", MODE="0666", GROUP="plugdev"' | sudo tee /etc/udev/rules.d/51-lg-android.rules &amp;&amp; sudo udevadm control --reload-rules &amp;&amp; sudo udevadm trigger --attr-match=idVendor=1004</pre>
+            </li>
+            <li>Acepta <strong>¿Permitir depuración por USB?</strong> (marca <em>Permitir siempre</em>).</li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>2. Ejecuta todo automático con Antigravity</h3>
+          <p class="note" style="margin-top:0">
+            Conecta el LG K22 por Depuración USB, abre este repositorio en <strong>Antigravity</strong> y pega esta instrucción:
+          </p>
+          <pre id="agyPrompt">Tengo un LG K22 (LM-K200, Android 10, 2 GB RAM) conectado por Depuración USB.
+Ejecuta scripts/optimize-k22.sh para limpiar bloatware de fábrica, activar el perfil nativo de 2 GB RAM con DNS privado,
+liberar cachés con fstrim e instalar K22 Turbo v1.0 con sus permisos ADB y el botón rápido en la barra superior.</pre>
+          <button id="copyPromptBtn" class="btn btn-primary btn-small" type="button">Copiar instrucción para Antigravity</button>
+          <p class="note">
+            Manual en terminal: <code>./scripts/optimize-k22.sh</code> · Revertir: <code>./scripts/restore-k22.sh</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="motor">
+      <h2>Qué hace K22 Turbo v1.0 y el motor nativo</h2>
+      <p class="sec-sub">Todo funciona sin root usando APIs nativas de Android 10 y el permiso <code>WRITE_SECURE_SETTINGS</code>.</p>
+
+      <div class="grid-3">
+        <div class="panel">
+          <h3>Control real de 2 GB + zRAM</h3>
+          <p>Limita a 8 los procesos zombi en caché (<code>max_cached_processes=8</code>) y muestra la presión real de swap en zRAM para evitar bloqueos.</p>
+        </div>
+        <div class="panel">
+          <h3>DNS Privado DoT (1 toque)</h3>
+          <p>Cambia al instante entre Cloudflare (<code>1.1.1.1</code>), AdGuard (bloqueo de anuncios sin VPN), Google DNS o Automático.</p>
+        </div>
+        <div class="panel">
+          <h3>Botón rápido en la cortina</h3>
+          <p>El Quick Settings Tile <strong>K22 Turbo</strong> limpia RAM, cachés externas y re-aplica el perfil 2 GB desde cualquier aplicación.</p>
+        </div>
+        <div class="panel">
+          <h3>Lanzador Rápido</h3>
+          <p>Libera memoria y cachés antes de abrir apps pesadas (Chrome, YouTube, billeteras o mensajería) sin cerrar servicios críticos.</p>
+        </div>
+        <div class="panel">
+          <h3>eMMC + AOT speed</h3>
+          <p>Ejecuta <code>pm trim-caches</code>, <code>sm fstrim</code> y compilación AOT <code>speed</code> en Launcher y SystemUI para bajar los tiempos de apertura.</p>
+        </div>
+        <div class="panel">
+          <h3>Seguro para bancos y 2FA</h3>
+          <p>No modifica bootloader, Play Integrity ni apps bancarias, billeteras, autenticadores, WhatsApp o Telegram.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>LG K22 (LM-K200) · Android 10 · Reversible con <code>scripts/restore-k22.sh</code></span>
+      <a href="https://github.com/mylnzon58/lg-k22-turbo" target="_blank" rel="noopener">Ver repositorio en GitHub</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById("themeBtn");
+      if (localStorage.getItem("k22_theme") === "dark") {
+        root.setAttribute("data-theme", "dark");
+        themeBtn.textContent = "Claro";
+      }
+      themeBtn.addEventListener("click", () => {
+        const isDark = root.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          root.removeAttribute("data-theme");
+          localStorage.setItem("k22_theme", "light");
+          themeBtn.textContent = "Oscuro";
+        } else {
+          root.setAttribute("data-theme", "dark");
+          localStorage.setItem("k22_theme", "dark");
+          themeBtn.textContent = "Claro";
+        }
+      });
+
+      const btn = document.getElementById("copyPromptBtn");
+      const src = document.getElementById("agyPrompt");
+      btn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(src.textContent.trim());
+          btn.textContent = "Copiado";
+          setTimeout(() => (btn.textContent = "Copiar instrucción para Antigravity"), 1800);
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

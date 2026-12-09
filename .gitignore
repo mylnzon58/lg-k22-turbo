@@ -1,0 +1,6 @@
+app/build/
+*.keystore
+*.jks
+*.idsig
+.DS_Store
+*.log
