@@ -27,9 +27,9 @@ public final class K22Engine {
             "adb shell pm grant com.lgk22.turbo android.permission.WRITE_SECURE_SETTINGS";
 
     private static final String DOZE_EXTREME =
-            "light_after_inactive_to=45000,light_pre_idle_to=45000,inactive_to=180000,sensing_to=0,locating_to=0,motion_inactive_to=45000";
+            "light_after_inactive_to=30000,light_pre_idle_to=30000,inactive_to=120000,sensing_to=0,locating_to=0,motion_inactive_to=30000";
     private static final String AM_2GB_EXTREME =
-            "max_cached_processes=8,background_settle_time=5000,bg_start_timeout=10000,cur_max_cached_processes=8,cur_max_empty_processes=4";
+            "max_cached_processes=6,background_settle_time=3000,bg_start_timeout=8000,cur_max_cached_processes=6,cur_max_empty_processes=3";
 
     private static final Set<String> KEEP_ALIVE_PKGS = new HashSet<>(Arrays.asList(
             "com.lgk22.turbo",
@@ -195,7 +195,7 @@ public final class K22Engine {
     public static boolean isExtreme2GbActive(Context ctx) {
         try {
             String am = Settings.Global.getString(ctx.getContentResolver(), "activity_manager_constants");
-            return am != null && am.contains("max_cached_processes=8");
+            return am != null && (am.contains("max_cached_processes=6") || am.contains("max_cached_processes=8"));
         } catch (Exception e) {
             return false;
         }
@@ -272,3 +272,4 @@ public final class K22Engine {
         }
     }
 }
+

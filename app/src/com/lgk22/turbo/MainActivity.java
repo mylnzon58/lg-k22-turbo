@@ -337,7 +337,7 @@ public class MainActivity extends Activity {
         ctrlCardLp.bottomMargin = dp(12);
         ctrlCard.setLayoutParams(ctrlCardLp);
 
-        ctrlCard.addView(makeSectionLabel("Perfil nativo 2GB RAM (Doze + tope 8 procesos)"));
+        ctrlCard.addView(makeSectionLabel("Perfil nativo 2GB RAM (Doze + tope 6 procesos)"));
         LinearLayout profRow = new LinearLayout(this);
         profRow.setOrientation(LinearLayout.HORIZONTAL);
         profRow.setPadding(0, 0, 0, dp(10));
@@ -902,3 +902,4 @@ public class MainActivity extends Activity {
         });
     }
 }
+

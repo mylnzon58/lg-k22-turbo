@@ -86,3 +86,4 @@ Para compilar el APK desde el código fuente (requiere JDK 17 y Android SDK buil
 ## Licencia y privacidad
 
 Código distribuido bajo licencia [MIT](LICENSE). El repositorio no almacena seriales, respaldos ni claves privadas.
+

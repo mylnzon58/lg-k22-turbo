@@ -134,3 +134,4 @@ $ADB -s "$SERIAL" shell '
   cmd package compile -m speed com.android.systemui >/dev/null 2>&1 || true
 '
 echo "Listo. Reinicia el LG K22 una vez para arrancar limpio."
+

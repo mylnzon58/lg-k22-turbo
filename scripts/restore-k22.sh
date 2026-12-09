@@ -11,6 +11,9 @@ if [ -z "$SERIAL" ]; then
 fi
 
 $ADB -s "$SERIAL" shell '
+  wm size reset >/dev/null 2>&1 || true
+  wm density reset >/dev/null 2>&1 || true
+  cmd device_config delete activity_manager max_cached_processes >/dev/null 2>&1 || true
   settings delete global private_dns_mode
   settings delete global private_dns_specifier
   settings delete global activity_manager_constants
@@ -29,3 +32,4 @@ $ADB -s "$SERIAL" shell '
   done
 '
 echo "Restauracion completada. Reinicia el dispositivo."
+

@@ -49,3 +49,4 @@ rm -f "$OUT_APK.idsig"
 
 "$BT/apksigner" verify "$OUT_APK"
 ls -lh "$OUT_APK"
+
